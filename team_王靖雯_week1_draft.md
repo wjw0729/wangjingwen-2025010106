@@ -4,7 +4,7 @@
 **姓名：王靖雯    日期：2026-12-03**
 
 
-https://github.com/wjw0729/week1
+https://github.com/wjw0729/wangjingwen-2025010106
 
 
 ## **1. 实验任务**
@@ -57,7 +57,7 @@ git config --global user.email "1083205161@qq.com"
 git add .
 git commit -m "week1 submit"
 git branch -M main
-git remote add origin https://github.com/wjw0729/week1.git
+git remote add origin https://github.com/wjw0729/wangjingwen-2025010106.git
 git push -u origin main
 ```
 
