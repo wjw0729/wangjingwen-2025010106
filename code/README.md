@@ -20,13 +20,16 @@ g++ helloworld.cpp -o helloworld
 ```
 
 或在 VSCode 中打开 `helloworld.cpp`，按 F5 运行。首次运行时选择
-`C/C++: g++ build and debug active file`，VSCode 会用 `.vscode/` 目录下的
-`tasks.json`（编译）和 `launch.json`（调试）自动生成可执行文件。
+`C/C++: g++ build and debug active file`，VSCode 会生成 `tasks.json`（编译）
+和 `launch.json`（调试）两个配置文件，自动生成可执行文件。
 
 ## 关于配置文件
 
-- `.vscode/tasks.json`：编译任务，调用 `/usr/bin/g++`。
-- `.vscode/launch.json`：调试配置，用 gdb 运行生成的可执行文件。
+- `tasks.json`：编译任务，调用 `/usr/bin/g++`。
+- `launch.json`：调试配置，用 gdb 运行生成的可执行文件。
+
+这两个文件在 Ubuntu 项目里由 VSCode 放在 `.vscode/` 目录下，这里为方便查看
+直接放在 `code/` 根目录。
 
 注意 C++ 程序必须用 `g++` 编译。若误选 `gcc`，会出现
 `undefined reference to std::cout` 链接错误。
