@@ -45,7 +45,7 @@ echo "learn ROS" > ~/week2/task1/grepdemo/sub/b.txt
 grep -rn "ROS" ~/week2/task1/grepdemo
 ```
 
-执行时 `a.txt` 那条报了 `Is a directory`（原因见第 3 节），但 `sub/b.txt` 写成功了，`grep -rn` 的输是：
+执行时 `a.txt` 那条报了 `Is a directory`（原因见第 3 节），但 `sub/b.txt` 写成功了，`grep -rn` 的输出是：
 
 ```
 /home/wang/week2/task1/grepdemo/sub/b.txt:1:learn ROS
@@ -313,7 +313,7 @@ while not rospy.is_shutdown():
     rate.sleep()
 ```
 
-把 `linear.x` 和 `angular.z` 都设成 1.0，矩形一边前进一边转向，轨迹就是圆形。同样 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译，确认 5.2 的 `rostopic pub` 已停止，再运行：
+把 `linear.x` 和 `angular.z` 都设成 1.0，让小乌龟一边前进一边转向，轨迹就是圆形。同样 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译，确认 5.2 的 `rostopic pub` 已停止，再运行：
 
 ```bash
 rosrun beginner_tutorials draw_circle.py
