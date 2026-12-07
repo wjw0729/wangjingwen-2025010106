@@ -32,7 +32,7 @@ https://github.com/wjw0729/wangjingwen-2025010106
 ### **2.1 Linux 基础命令练习**
 
 
-先熟悉文件管理。我在家目录下建了 `week2/task1` 当练习目录，用 `touch` 建空文件、`echo >` 写入内容、`mv` 改名、`rm` 删除：
+文件管理这部分，我在家目录下建了 `week2/task1` 当练习目录，走了一遍 `touch` 建空文件、`echo >` 写入、`mv` 改名、`rm` 删除：
 
 
 ```bash
@@ -47,13 +47,13 @@ ls -l
 ```
 
 
-第一次 `ls -l` 能看到 `2.txt`（12 字节），`rm` 之后第二次 `ls -l` 显示 `total 0`，文件确实被删掉了。
+第一次 `ls -l` 还能看到 `2.txt`（12 字节），`rm` 之后再 `ls -l`，就只剩 `total 0` 了。
 
 
 ![文件创建移动删除](../imgs/t1_file.png)
 
 
-接着用 `grep -rn` 在文件内容里搜关键字。我特意把关键字放进子目录 `sub`，这样能同时看出 `-r` 和 `-n` 的作用：
+接着练 `grep -rn`，按文件内容搜关键字。我把关键字放了一份到子目录 `sub` 里（这样普通目录和子目录两种情况就都覆盖到了）：
 
 
 ```bash
@@ -64,7 +64,7 @@ grep -rn "ROS" ~/week2/task1/grepdemo
 ```
 
 
-执行时 `a.txt` 那条报了 `Is a directory`（原因见第 3 节），不过 `sub/b.txt` 写成功了。这条 `grep -rn` 的输出是：
+执行的时候 `a.txt` 那条报了 `Is a directory`（原因我写在第 3 节了），不过 `sub/b.txt` 写进去了。这条 `grep -rn` 的输出是：
 
 
 ```
@@ -72,13 +72,13 @@ grep -rn "ROS" ~/week2/task1/grepdemo
 ```
 
 
-结果里出现了 `sub/b.txt`，说明 `-r` 递归进了子目录；`:1:` 是行号，说明 `-n` 生效了。
+结果里带着 `sub/b.txt`，子目录里的文件也搜出来了，前面的 `:1:` 是行号。这样 `-r`（递归搜子目录）和 `-n`（显示行号）就都练到了。
 
 
 ![grep 搜索关键字](../imgs/t1_grep.png)
 
 
-然后是软件安装与验证。我用 apt 装了 `tree`，再用 `dpkg -l | grep tree` 确认：
+然后是装软件。我用 apt 装了个 `tree`，再用 `dpkg -l | grep tree` 确认：
 
 
 ```bash
@@ -87,13 +87,13 @@ dpkg -l | grep tree
 ```
 
 
-输出里有 `ii  tree  1.8.0-1  amd64` 这一行（`ii` 表示已正确安装），说明装上了。
+输出里有 `ii  tree  1.8.0-1  amd64` 这一行，`ii` 是装好了的标记。
 
 
 ![apt 安装与验证](../imgs/t1_apt.png)
 
 
-最后是进程管理。我用 `sleep 300 &` 造了一个后台进程，`ps` 查到 PID 后用 `kill` 终止：
+最后是进程管理。我用 `sleep 300 &` 造了个后台进程，`ps` 查到 PID 后用 `kill` 终止：
 
 
 ```bash
@@ -104,7 +104,7 @@ ps -ef | grep "[s]leep"
 ```
 
 
-`ps` 输出里看到 `sleep 300` 的 PID 是 33301，`kill` 之后再查，终端提示 `[1]+  Terminated  sleep 300`，说明进程被终止了。写成 `[s]leep` 是为了避免 grep 命令本身出现在结果里。
+`ps` 里看到 `sleep 300` 的 PID 是 33301，`kill` 之后终端回了句 `[1]+  Terminated  sleep 300`。这里 `grep` 写成 `[s]leep`（而不是直接写 sleep），是为了不让 grep 自己那条命令混进结果里。
 
 
 ![ps 与 kill 进程管理](../imgs/t1_kill.png)
@@ -113,7 +113,7 @@ ps -ef | grep "[s]leep"
 ### **2.2 Python 基础编程练习**
 
 
-我用 `python3 --version` 确认了环境，显示 Python 3.8.10，可以直接用。
+`python3 --version` 看了一眼，是 Python 3.8.10，直接用就行。
 
 第一个脚本 `hello.py` 用 `print()` 输出问候语：
 
@@ -139,7 +139,7 @@ print(a + b)
 ```
 
 
-按要求运行了两次，输入和输出分别是：
+按要求跑了两遍，输入和输出分别是：
 
 
 | 次数 | 第一次输入 | 第二次输入 | 实际输出 |
@@ -148,7 +148,7 @@ print(a + b)
 | 第 2 次 | -2 | 5 | 3 |
 
 
-两次结果都和预期一致。截图里能看到一组输入（2 和 3）和输出 5。
+两次都对上了。截图里留的是第一组（2 和 3，输出 5）。
 
 
 ![sum.py 运行](../imgs/t2_sum.png)
@@ -157,15 +157,15 @@ print(a + b)
 ### **2.3 ROS1 Noetic 安装验证**
 
 
-先检查 `/opt/ros/noetic/setup.bash`，确认 Noetic 已经装好，所以直接进入验证。
+先看了下 `/opt/ros/noetic/setup.bash` 在不在，发现 Noetic 已经装好了（省了安装那一步），就直接开始验证。
 
-在一个终端启动 `roscore`，输出里能看到 `ROS_DISTRO: noetic`、`ros_comm version 1.17.4`，最后出现 `started core service [/rosout]`，说明 ROS 主节点正常运行。
+在一个终端启动 `roscore`，输出里有 `ROS_DISTRO: noetic`、`ros_comm version 1.17.4`，最后是 `started core service [/rosout]`。
 
 
 ![roscore 启动](../imgs/t3_roscore.png)
 
 
-在另一个终端执行 `rosnode list`，列出 `/rosout`，说明节点管理器能正确返回当前节点。
+另开一个终端执行 `rosnode list`，列出来一个 `/rosout`。
 
 
 ![rosnode list](../imgs/t3_rosnode.png)
@@ -181,7 +181,7 @@ printenv | grep ROS
 ```
 
 
-`ROS_DISTRO` 是 `noetic`，`ROS_PACKAGE_PATH` 指向 `/opt/ros/noetic/share`，`printenv | grep ROS` 还列出了 `ROS_MASTER_URI`、`ROS_ROOT` 等，说明 ROS 环境已经正确加载。
+`ROS_DISTRO` 是 `noetic`，`ROS_PACKAGE_PATH` 指向 `/opt/ros/noetic/share`，`printenv | grep ROS` 还列了 `ROS_MASTER_URI`、`ROS_ROOT` 这些。
 
 
 ![ROS 环境变量](../imgs/t3_env.png)
@@ -203,13 +203,13 @@ source devel/setup.bash
 ```
 
 
-`catkin_make` 输出里能看到 Base path 是 `/home/wang/catkin_ws`，Source space 是 `src`，Devel space 是 `devel`，说明工作空间结构建对了。
+`catkin_make` 的输出里，Base path 是 `/home/wang/catkin_ws`，Source space 是 `src`，Devel space 是 `devel`。
 
 
 ![catkin_make 编译](../imgs/t4_catkin_make.png)
 
 
-接着创建功能包，依赖选 `std_msgs rospy roscpp`：
+接着创建功能包，依赖选了 `std_msgs rospy roscpp`：
 
 
 ```bash
@@ -220,7 +220,7 @@ catkin_make
 ```
 
 
-命令输出 `Created file .../package.xml`、`Created file .../CMakeLists.txt` 和 `Created folder .../include`、`Created folder .../src`，功能包就建好了。重新编译的输出里出现 `processing catkin package: 'beginner_tutorials'`，说明包被识别到了。
+命令输出 `Created file .../package.xml`、`Created file .../CMakeLists.txt`，还有 `Created folder .../include`、`Created folder .../src`。重新编译时输出里出现 `processing catkin package: 'beginner_tutorials'`，包就识别到了。
 
 
 ![功能包创建](../imgs/t4_package.png)
@@ -241,7 +241,7 @@ rospy.loginfo("Hello ROS!")
 ```
 
 
-首行用 `#!/usr/bin/env python3` 是因为 Noetic 用 Python 3；写完 `chmod +x hello_ros.py` 加执行权限，然后 `rosrun beginner_tutorials hello_ros.py`。终端打印出 `[INFO] [...]: Hello ROS!`，节点成功注册并运行了。
+首行要写 `#!/usr/bin/env python3`（Noetic 用的是 Python 3）。写完 `chmod +x hello_ros.py` 加执行权限，再 `rosrun beginner_tutorials hello_ros.py`，终端打印出 `[INFO] [...]: Hello ROS!`。
 
 
 ![HelloWorld 节点](../imgs/t4_hello_ros.png)
@@ -289,7 +289,7 @@ rospy.spin()
 ```
 
 
-`queue_size=10` 表示订阅者处理不过来时最多缓存 10 条消息；`rospy.spin()` 让 listener 一直挂着等消息。
+`queue_size=10` 是订阅者处理不过来时最多缓存 10 条消息；`rospy.spin()` 让 listener 一直挂着等消息。
 
 改 `CMakeLists.txt`，在末尾加：
 
@@ -306,7 +306,7 @@ catkin_install_python(PROGRAMS
 ![CMakeLists 新增部分](../imgs/t4_cmake.png)
 
 
-加完重新 `catkin_make` 并 `source devel/setup.bash`，然后开三个终端：终端 1 跑 `roscore`，终端 2 跑 `rosrun beginner_tutorials talker.py`，终端 3 跑 `rosrun beginner_tutorials listener.py`。talker 打印 `hello world 284`、285……，listener 跟着打印 `I heard: hello world 563`、564……，消息确实通过 `/chatter` 传过去了。
+加完重新 `catkin_make` 并 `source devel/setup.bash`，然后开三个终端：一个跑 `roscore`，一个跑 `rosrun beginner_tutorials talker.py`，一个跑 `rosrun beginner_tutorials listener.py`。talker 打印 `hello world 284`、285……，listener 那边跟着打印 `I heard: hello world 563`、564……，两边对得上。
 
 
 ![talker 发布](../imgs/t4_talker.png)
@@ -315,7 +315,7 @@ catkin_install_python(PROGRAMS
 ![listener 订阅](../imgs/t4_listener.png)
 
 
-用 `rqt_graph` 看通信关系，选 `Nodes / Topics` 视图，能看到 `/talker → /chatter → /listener` 的连接，把发布订阅链路画了出来。
+用 `rqt_graph` 看了一眼通信关系，切到 `Nodes / Topics` 视图，`/talker → /chatter → /listener` 三个连在一起。
 
 
 ![rqt_graph 通信关系](../imgs/t4_rqt_graph.png)
@@ -329,7 +329,7 @@ shutdown request: [/listener] Reason: new node registered with same name
 ```
 
 
-也就是**第一个 listener 被自动关闭了**。原因是 ROS 要求节点名唯一，第二个节点用了相同的名字 `/listener` 注册，系统就把先注册的同名节点踢掉了。`anonymous=True` 的作用正是给节点名自动加随机后缀，避免这种重名冲突。
+也就是**第一个 listener 被自动关掉了**。ROS 要求节点名唯一，第二个节点用 `/listener` 这个名字注册时，把先注册的同名节点顶掉了。`anonymous=True` 会给节点名自动加随机后缀，就是为了避免这种重名。
 
 
 ![匿名节点思考题](../imgs/t4_anonymous.png)
@@ -357,7 +357,7 @@ rosrun turtlesim turtle_teleop_key
 ```
 
 
-终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`，保持该终端为焦点，按方向键，小乌龟在窗口里移动并留下轨迹。
+终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`，把这个终端保持为焦点，按方向键，小乌龟就在窗口里走，并留下轨迹。
 
 
 ![键盘控制小乌龟](../imgs/t5_teleop.png)
@@ -383,7 +383,7 @@ rostopic pub -r 2 /turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y: 0.0
 ```
 
 
-小乌龟向前移动，撞到边界停下；`-r 2` 表示每秒发送 2 次，按 Ctrl+C 停止。
+小乌龟往前走，撞到边界停下。`-r 2` 是每秒发 2 次，按 Ctrl+C 停。
 
 
 ![终端发布速度指令](../imgs/t5_pub.png)
@@ -414,7 +414,7 @@ while not rospy.is_shutdown():
 ```
 
 
-把 `linear.x` 和 `angular.z` 都设成 1.0，让小乌龟一边前进一边转向，轨迹就是圆形。同样 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译，确认 5.2 的 `rostopic pub` 已停止，再运行：
+把 `linear.x` 和 `angular.z` 都设成 1.0，让小乌龟一边前进一边转向，轨迹就是圆。同样 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译，确认 5.2 的 `rostopic pub` 已经停了，再运行：
 
 
 ```bash
@@ -422,7 +422,7 @@ rosrun beginner_tutorials draw_circle.py
 ```
 
 
-小乌龟画出圆形轨迹。
+小乌龟就画出一个圆。
 
 
 ![Python 画圆](../imgs/t5_circle.png)
@@ -431,7 +431,7 @@ rosrun beginner_tutorials draw_circle.py
 ### **2.6 附加题：多乌龟 launch + 通信可视化**
 
 
-这道题是选做的。我没有改写 5.3 的画圆程序，只按任务书的提示复用了 5.2 的 `rostopic pub` 命令。因为 `roslaunch` 会自动启动 `roscore`，全程没有单独开 roscore 终端，只用了三个终端。
+这道题选做。我没改写 5.3 的画圆程序，按任务书的提示复用了 5.2 的 `rostopic pub` 命令。因为 `roslaunch` 会自动启动 `roscore`，这次没单独开 roscore 终端，全程只用了三个终端。
 
 先写 launch 文件，放在 `~/catkin_ws/src/beginner_tutorials/launch/multi_turtle.launch`：
 
@@ -459,7 +459,7 @@ roslaunch beginner_tutorials multi_turtle.launch
 ```
 
 
-终端日志里能看到 `/sim1/turtle1` 和 `/sim2/turtle1` 两个节点，`started core service [/rosout]` 说明 roscore 被自动拉起来了；屏幕上弹出两个 turtlesim 窗口。
+终端日志里有 `/sim1/turtle1` 和 `/sim2/turtle1` 两个节点，`started core service [/rosout]` 是 roscore 被自动拉起来了；屏幕上弹出两个 turtlesim 窗口。
 
 
 ![两个 turtlesim 实例](../imgs/t6_launch.png)
@@ -474,7 +474,7 @@ roslaunch beginner_tutorials multi_turtle.launch
 ```
 
 
-这就是命名空间的作用：同样叫 `cmd_vel`，前面加上 `sim1` / `sim2` 就互不干扰。
+同样叫 `cmd_vel`，前面加上 `sim1` / `sim2` 就分开了，互不干扰。
 
 然后分别给两个话题发指令。先发给 sim1，只有左边那只前进，右边不动：
 
@@ -487,7 +487,7 @@ rostopic pub -r 2 /sim1/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 ![单独控制 sim1](../imgs/t6_control_sim1.png)
 
 
-停掉后再发给 sim2，把角速度 `angular.z` 设成 1.0，让它边走边转圈，此时只有右边那只动：
+停掉后再发给 sim2，把角速度 `angular.z` 设成 1.0，让它边走边转圈，这时只有右边那只动：
 
 
 ```bash
@@ -498,9 +498,9 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 ![单独控制 sim2](../imgs/t6_control_sim2.png)
 
 
-向 `/sim1/turtle1/cmd_vel` 发指令只有 sim1 动，向 `/sim2/turtle1/cmd_vel` 发只有 sim2 动，说明两个实例可以被单独控制。
+往 `/sim1/turtle1/cmd_vel` 发只有 sim1 动，往 `/sim2/turtle1/cmd_vel` 发只有 sim2 动，两只可以分开控制。
 
-保持 pub 运行，用 `rqt_graph` 看通信关系。节点图里能看到 `/rostopic_3122_...` 这个发布节点连到 `/sim2/turtle1/cmd_vel`，再连到 `/sim2/turtle1` 节点，链路是"发布节点 → 速度话题 → turtlesim 节点"。
+保持 pub 运行，用 `rqt_graph` 看通信关系。节点图里 `/rostopic_3122_...` 这个发布节点连到 `/sim2/turtle1/cmd_vel`，再连到 `/sim2/turtle1` 节点，也就是发布节点 → 速度话题 → turtlesim 节点。
 
 
 ![rqt_graph 通信关系](../imgs/t6_rqt_graph.png)
@@ -521,19 +521,19 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 现象：执行 `echo "ROS Noetic" > .../grepdemo/a.txt` 时终端提示 `bash: .../a.txt: Is a directory`，内容没能写进去。
 
 
-原因：`a.txt` 这个名字之前已经被建成了目录，所以重定向无法把内容写进去。
+原因：`a.txt` 这个名字之前已经被建成了目录，所以重定向写不进去。
 
 
-解决方法：这次没有停下来纠结，直接用同层的 `sub/b.txt` 继续完成搜索；`grep -rn` 照样搜到了关键字，`-r` 和 `-n` 的作用也能从输出里看出来。事后回看，把 `a.txt` 换成别的文件名，或者先删掉这个同名目录，就能让两条 echo 都成功。
+解决方法：这次没停下来纠结，直接用同层的 `sub/b.txt` 继续做搜索，`grep -rn` 照样搜到了关键字。事后想了想，把 `a.txt` 换个名字，或者先删掉那个同名目录，两条 echo 就都能写进去了。
 
 
-结果：搜索任务照常完成，没有因为这个报错卡住。
+结果：搜索任务照常完成，没因为这个报错卡住。
 
 
 ### **问题 2：只敲 kill 报 usage 错误**
 
 
-现象：执行 `kill` 时没有带进程号，终端打印了 `kill: usage: kill [-s sigspec ...] pid ...`，进程没有被终止。
+现象：执行 `kill` 时没带进程号，终端打印了 `kill: usage: kill [-s sigspec ...] pid ...`，进程没有被终止。
 
 
 原因：`kill` 必须指定要终止的 PID，单独敲命令不知道要杀哪个进程。
@@ -542,7 +542,7 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 解决方法：先执行 `ps -ef | grep "[s]leep"` 查到目标进程的 PID（这次是 33301），再执行 `kill 33301`，随后提示 `[1]+ Terminated sleep 300`。
 
 
-结果：再次 `ps` 查询时 sleep 进程已经不在了，确认被终止。
+结果：再 `ps` 查一次，sleep 进程已经不在了。
 
 
 ### **问题 3：rqt_plot 曲线窗口是空的**
@@ -551,71 +551,71 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 现象：附加题里执行 `rqt_plot /sim2/turtle1/cmd_vel/linear/x` 后，曲线区域只有网格，没有画出线。
 
 
-原因：启动 rqt_plot 之前，把正在发速度指令的 `rostopic pub` 用 Ctrl+C 停掉了，话题上没有数据在流动，rqt_plot 自然采不到数据。终端里那条 `UserWarning: Tight layout not applied` 只是 matplotlib 的布局提示，和曲线为空无关。
+原因：启动 rqt_plot 之前，我把正在发速度指令的 `rostopic pub` 用 Ctrl+C 停了，话题上没数据流动，rqt_plot 就采不到东西。终端里那条 `UserWarning: Tight layout not applied` 是 matplotlib 的布局提示，跟曲线为空没关系。
 
 
-解决方法：重新执行 `rostopic pub -r 2 /sim2/turtle1/cmd_vel ...` 并保持它持续发送（截图期间不要 Ctrl+C），再开 rqt_plot，就能在 y≈1.0 处画出线速度曲线。发布持续的时间越长，这条线越长；只要出现线段，就说明 rqt_plot 已经采到了话题上的数据。
+解决方法：重新执行 `rostopic pub -r 2 /sim2/turtle1/cmd_vel ...`，让它一直发（截图期间别按 Ctrl+C），再开 rqt_plot，y≈1.0 的位置就有线了。发得越久这条线越长，只要出现线段，就说明采到数据了。
 
 
-结果：图上出现了一条 y≈1.0 的线段，说明它采到了话题数据，曲线图可用。
+结果：图上出现了一条 y≈1.0 的线段。
 
 
 ## **4. 总结与心得**
 
 
-通过本周实验，我完成了 Linux 基础命令、Python 基础编程、ROS Noetic 验证、catkin 工作空间与通信、Turtlesim 小乌龟控制这五项任务，并选做了多乌龟 launch 的附加题。
+通过本周实验，我完成了 Linux 基础命令、Python 基础编程、ROS Noetic 验证、catkin 工作空间与通信、Turtlesim 小乌龟控制这五项任务，还选做了多乌龟 launch 的附加题。
 以下是我的学习心得和总结：
 
 
 **1. Linux 命令是操作基础**
 
 
-文件管理、`grep -rn`、apt 安装、`ps`/`kill` 这些命令贯穿整个 ROS 学习过程。尤其是 `grep -rn`，能在多层目录里按内容搜关键字并带出行号，查代码和日志时很实用。
+文件管理、`grep -rn`、apt 安装、`ps`/`kill` 这几样后面一直要用。尤其 `grep -rn`，能在多层目录里按内容搜关键字还带行号，查代码和日志时很顺手。
 
 
-**2. Python 是 ROS 节点的常用语言**
+**2. Python 基础**
 
 
-`hello.py` 用 `print()` 输出，`sum.py` 用 `input()` + `int()` 读入整数求和，第二次输入 -2 和 5 得到 3，让我确认了负数输入也能正确处理。这部分是后面写 ROS 节点的基础。
+`hello.py` 用 `print()` 输出，`sum.py` 用 `input()` + `int()` 读整数求和。第二次我特意输了 -2 和 5，结果是 3，负数也能正常算。后面写 ROS 节点也是用 Python，这块算是打底。
 
 
 **3. catkin 工作空间的目录结构**
 
 
-`catkin_ws/src` 放源码，`devel` 放编译产物，`build` 是编译过程文件。每次新开终端要 `source devel/setup.bash`，否则 `rosrun` 找不到自己编译的节点。功能包要靠 `catkin_create_pkg` 创建并声明依赖，Python 脚本要在 `CMakeLists.txt` 里加 `catkin_install_python` 才能被正确安装。
+`catkin_ws/src` 放源码，`devel` 放编译产物，`build` 是编译过程文件。每次新开终端要 `source devel/setup.bash`，不然 `rosrun` 找不到自己编译的节点。功能包得靠 `catkin_create_pkg` 建并声明依赖，Python 脚本要在 `CMakeLists.txt` 里加 `catkin_install_python` 才能被正确安装。
 
 
-**4. topic 发布订阅是 ROS 的核心通信方式**
+**4. topic 发布订阅**
 
 
-talker 只管往 `/chatter` 发消息，listener 只管订阅，两者互不依赖。`rqt_graph` 把这条链路画出来后，`/talker → /chatter → /listener` 的关系一目了然。这正是小组协作时各模块并行开发、靠话题对接的基础。
+talker 只管往 `/chatter` 发，listener 只管收，两边互不依赖。`rqt_graph` 把 `/talker → /chatter → /listener` 这条链画出来后就很清楚了。小组里几个模块能分开写、最后靠话题接到一起，就是这个道理。
 
 
 **5. anonymous 与节点重名**
 
 
-思考题让我理解了 `anonymous=True` 的意义：它给节点名加随机后缀，保证同名节点能同时运行。删掉后开第二个 listener，第一个会因为"new node registered with same name"被系统关闭。
+思考题让我明白了 `anonymous=True` 是干嘛的：它给节点名加随机后缀，保证同名节点能同时跑。删掉之后开第二个 listener，第一个会因为 "new node registered with same name" 被系统关掉。
 
 
 **6. 小乌龟是控制闭环的入门模型**
 
 
-键盘控制、终端 `rostopic pub` 发速度、Python 节点发 Twist 画圆，三种方式本质都是往 `/turtle1/cmd_vel` 发速度指令。理解了"发指令 → 执行机构运动 → 观察反馈"这个闭环，将来换成真实无人车底盘，逻辑是一样的。
+键盘控制、终端 `rostopic pub`、Python 节点发 Twist，这三种方式其实都是往 `/turtle1/cmd_vel` 送速度指令。发指令、动起来、再看反馈决定下一步，这个闭环和真车是一样的。
 
 
 **7. 命名空间把同名节点隔离开**
 
 
-附加题里两个乌龟节点都叫 `turtle1`，靠 `sim1` / `sim2` 两个命名空间，话题就变成了 `/sim1/turtle1/cmd_vel` 和 `/sim2/turtle1/cmd_vel`。分别往这两个话题发指令，只有对应的那只动——这就是命名空间实现的隔离。对小组项目来说，多个模块即使用相同的节点名和话题名，也能靠命名空间各管各的，不会互相串扰。
+附加题里两只乌龟都叫 `turtle1`，加了 `sim1` / `sim2` 之后话题变成 `/sim1/turtle1/cmd_vel` 和 `/sim2/turtle1/cmd_vel`，往哪个发哪只动，互不干扰。以后多个模块就算名字撞了，也能这么分开。
 
 
 **8. 踩坑之后的体会**
 
 
-本周有几个小失误：`echo` 写文件时报 `Is a directory`（同名路径已经是目录）、`kill` 没带 PID 报 usage、rqt_plot 曲线为空是因为提前停了 pub。这些都没有卡住任务，因为报错信息本身指出了问题所在——先看报错再动手，比死记命令更重要。
+本周有几个小失误：`echo` 写文件时报 `Is a directory`（同名路径已经是目录）、`kill` 没带 PID 报 usage、rqt_plot 曲线为空是因为提前停了 pub。这些都没卡住任务，报错信息本身就说了问题在哪。
 
 
-这周下来我最大的感受是，ROS 里"跑不起来"多半不是代码写错，而是环境和权限没准备好。画圆的节点第一次跑不起来，是因为漏了 `chmod +x`；换了终端 `rosrun` 找不到节点，是因为忘了 `source devel/setup.bash`；rqt_plot 没曲线，是因为发布早就停了。这些问题都和算法无关，纯粹是流程上的疏忽。所以我现在形成一个习惯：运行前先确认 roscore 在不在、环境变量有没有 source、脚本有没有执行权限，按顺序排查，比出了问题乱试要快得多。
+这周下来我最大的感受是，ROS 里"跑不起来"多半不是代码写错，而是环境和权限没弄好。画圆的节点第一次没跑起来，是漏了 `chmod +x`；换了个终端 `rosrun` 找不到节点，是忘了 `source devel/setup.bash`；rqt_plot 没曲线，是发布早就停了。这些都跟算法没关系，就是流程上漏了一步。现在养成习惯了，运行前先确认 roscore 在不在、环境变量 source 了没、脚本有没有执行权限，按顺序查比乱试快得多。
 
 
-另外，小乌龟这个实验看着简单，其实把自动驾驶最核心的一条链浓缩进去了：我发一个速度指令，轮子转、车动，再通过位置反馈决定下一步怎么走。附加题的两个命名空间又让我看到，同一套系统里可以跑多个互不干扰的对象——这也正是小组五个人能把各自的模块并行写、最后接到一起的原因。接下来做真实无人车时，换的只是底盘和传感器，话题通信、命名空间、发布订阅这套思路是通用的。
+小乌龟这个实验看着是玩具，其实把自动驾驶最核心的一条链浓缩进去了：发一个速度指令，轮子转、车动，再根据反馈决定下一步。附加题里两个命名空间又让我看到，同一套系统里可以各跑各的、互不干扰。等以后接触真车，底盘和传感器肯定都不一样，但话题通信、命名空间、发布订阅这套东西应该是通用的。
