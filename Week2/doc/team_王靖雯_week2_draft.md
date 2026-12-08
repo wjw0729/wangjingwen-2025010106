@@ -399,7 +399,7 @@ catkin_install_python(PROGRAMS
 ![listener 订阅](../imgs/t4_listener.png)
 
 
-用 `rqt_graph` 看了一眼通信关系，切到 `Nodes / Topics` 视图，`/talker → /chatter → /listener` 三个连在一起。
+用 `rqt_graph` 看通信关系，并切到 `Nodes / Topics` 视图，`/talker → /chatter → /listener` 三个有明显的逻辑关系。
 
 
 ![rqt_graph 通信关系](../imgs/t4_rqt_graph.png)
@@ -440,7 +440,7 @@ rosrun turtlesim turtle_teleop_key
 ```
 
 
-终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`。把这个终端保持为焦点，按方向键，小乌龟就在窗口里走，并留下轨迹。
+终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`。把这个终端保持为焦点，按方向键，小乌龟就可以在窗口中移动，并留下轨迹。
 
 
 ![键盘控制小乌龟](../imgs/t5_teleop.png)
@@ -449,7 +449,9 @@ rosrun turtlesim turtle_teleop_key
 #### **5.2 查看话题并从终端控制**
 
 
-用 `rostopic list` 列出话题，找到 `/turtle1/cmd_vel` 和 `/turtle1/pose`。再用 `rostopic info /turtle1/cmd_vel` 看详情，类型是 `geometry_msgs/Twist`，订阅者是 `/turtlesim`。
+用 `rostopic list` 列出话题，找到 `/turtle1/cmd_vel` 和 `/turtle1/pose`。
+
+再用 `rostopic info /turtle1/cmd_vel` 看详情，类型是 `geometry_msgs/Twist`，订阅者是 `/turtlesim`。
 
 
 > 速度话题完整名称：`/turtle1/cmd_vel`；消息类型：`geometry_msgs/Twist`。
@@ -466,7 +468,7 @@ rostopic pub -r 2 /turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y: 0.0
 ```
 
 
-`-r 2` 是每秒发 2 次。小乌龟往前走，撞到边界停下，按 Ctrl+C 停掉。
+`-r 2` 是每秒发 2 次。小乌龟往前走，撞到边界停下，按 Ctrl+C 结束进程，回到新的指令窗口。
 
 
 ![终端发布速度指令](../imgs/t5_pub.png)
@@ -497,7 +499,9 @@ while not rospy.is_shutdown():
 ```
 
 
-把 `linear.x` 和 `angular.z` 都设成 1.0，小乌龟一边前进一边转向，轨迹就是圆。同样要先 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译。确认 5.2 的 `rostopic pub` 已经停了，再运行：
+把 `linear.x` 和 `angular.z` 都设成 1.0，小乌龟一边前进一边转向，轨迹就是圆。
+
+同样要先 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译。（但是要先进行确认 5.2 的 `rostopic pub` 已经停止运行，再运行新的指令）：
 
 
 ```bash
@@ -505,7 +509,7 @@ rosrun beginner_tutorials draw_circle.py
 ```
 
 
-小乌龟就画出一个圆。
+看到新的小乌龟画出一个圆，并且按照同样的轨迹，一直运动。
 
 
 ![Python 画圆](../imgs/t5_circle.png)
@@ -513,8 +517,10 @@ rosrun beginner_tutorials draw_circle.py
 
 ### **2.6 附加题：多乌龟 launch + 通信可视化**
 
+多乌龟实际上就是将原来的乌龟程序和终端大体上进行模拟，在分别对两个终端进行控制：
 
-这道题选做。我没改写 5.3 的画圆程序，按任务书的提示复用了 5.2 的 `rostopic pub` 命令。因为 `roslaunch` 会自动启动 `roscore`，这次没单独开 roscore 终端，全程只用了三个终端。
+
+按任务书的提示复用了 5.2 的 `rostopic pub` 命令。因为 `roslaunch` 会自动启动 `roscore`，由于在尝试一只乌龟运动的时候，多个终端会导致我的逻辑混乱，所以在附加题上，我只尽可能用新的终端，并尽可能的减少终端的数量：
 
 先写 launch 文件，放在 `~/catkin_ws/src/beginner_tutorials/launch/multi_turtle.launch`：
 
@@ -531,7 +537,7 @@ rosrun beginner_tutorials draw_circle.py
 ```
 
 
-`<group ns="...">` 给两组节点套上不同的命名空间。两个节点都叫 `turtle1`，加上 `sim1` / `sim2` 后完整名称变成 `/sim1/turtle1` 和 `/sim2/turtle1`，就不会冲突，弹出的两个仿真窗口也各自独立。launch 文件是运行时读的，写完不用重新 `catkin_make`。
+`<group ns="...">` 给两组节点套上不同的命名空间。两个节点都叫 `turtle1`，加上 `sim1` / `sim2` 后完整名称变成 `/sim1/turtle1` 和 `/sim2/turtle1`，就不会冲突，弹出的两个仿真窗口也各自独立（launch 文件是运行时读的，写完不用重新 `catkin_make`）。
 
 启动：
 
@@ -580,7 +586,9 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 ![单独控制 sim2](../imgs/t6_control_sim2.png)
 
 
-往 `/sim1/turtle1/cmd_vel` 发只有 sim1 动，往 `/sim2/turtle1/cmd_vel` 发只有 sim2 动，两只可以分开控制。
+向 `/sim1/turtle1/cmd_vel` 提供命令，需要看见只有 sim1乌龟在动；
+
+同理，向 `/sim2/turtle1/cmd_vel` 输入指令，只有 sim2 动，两只可以分开控制。
 
 保持 pub 运行，用 `rqt_graph` 看通信关系。节点图里 `/rostopic_3122_...` 这个发布节点连到 `/sim2/turtle1/cmd_vel`，再连到 `/sim2/turtle1` 节点，也就是发布节点 → 速度话题 → turtlesim 节点。
 
@@ -588,7 +596,7 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 ![rqt_graph 通信关系](../imgs/t6_rqt_graph.png)
 
 
-最后用 `rqt_plot /sim2/turtle1/cmd_vel/linear/x` 画 sim2 收到的线速度随时间变化的曲线：
+最后用 `rqt_plot /sim2/turtle1/cmd_vel/linear/x` 画 sim2 收到的线速度随时间变化的曲线（由于截屏需要接到全屏，所以最终得到的曲线可能有些短）：
 
 
 ![rqt_plot 速度曲线](../imgs/t6_rqt_plot.png)
@@ -606,10 +614,10 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 原因：`a.txt` 这个名字之前已经被建成了目录，原因是，我在上一行敲错代码，但是并没所有删除已经建立的目录，而是立马开始重新写一遍。所以重定向写不进去。
 
 
-解决方法：用同层的 `sub/b.txt` 继续做搜索，`grep -rn` 照样搜到了关键字。事后想了想，把 `a.txt` 换个名字，或者先删掉那个同名目录，两条 echo 就都能写进去了。
+解决方法：用同层的 `sub/b.txt` 继续做搜索，`grep -rn` 照样搜到了关键字。把 `a.txt` 换个名字，或者先删掉那个同名目录，两条 echo 就可以同时出结果。
 
 
-结果：搜索任务照常完成，没因为这个报错卡住。
+结果：搜索任务照常完成，没有因为报错而卡住。
 
 
 ### **问题 2：只敲 kill 报 usage 错误**
@@ -639,7 +647,7 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 解决方法：重新执行 `rostopic pub -r 2 /sim2/turtle1/cmd_vel ...`，让它一直发（截图期间别按 Ctrl+C），再开 rqt_plot，y≈1.0 的位置就有线了。发得越久这条线越长，只要出现线段，就说明采到数据了。
 
 
-结果：图上出现了一条 y≈1.0 的线段。
+结果：图上出现了一条 y≈1.0 的线段（线段较短，所以可能人会误判没有）。
 
 
 ## **4. 总结与心得**
@@ -658,7 +666,7 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 **2. Python 基础**
 
 
-`hello.py` 用 `print()` 输出，`sum.py` 用 `input()` + `int()` 读整数求和。第二次我特意输了 -2 和 5，结果是 3，负数也能正常算。后面写 ROS 节点也是用 Python，这块算是打底。
+`hello.py` 用 `print()` 输出，`sum.py` 用 `input()` + `int()` 读整数求和。第二次我特意输了 -2 和 3，结果是 1，多次尝试，结果均是正常的。后面写 ROS 节点也是用 Python，所以可以当作功能的尝试。
 
 
 **3. catkin 工作空间的目录结构**
