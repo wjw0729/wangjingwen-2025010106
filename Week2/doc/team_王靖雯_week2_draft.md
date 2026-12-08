@@ -49,12 +49,9 @@ ls -l
 
 移动文件位置，结果是能看见第一次 `ls -l` 运行时看见结果 `2.txt`（12 字节），`rm` 之后再进行第二次运行 `ls -l`，只剩 `total 0` 。
 
-
-
 ![文件创建移动删除](../imgs/t1_file.png)
 
-
-
+图1 文件创建移动删除
 
 ```bash
 mkdir -p ~/week2/task1/grepdemo/sub
@@ -82,9 +79,9 @@ grep -rn "ROS" ~/week2/task1/grepdemo
 
 结果里带着 `sub/b.txt`，说明子目录文件下的b.txt被查找成功，`:1:` 是行号。`-r`递归搜子目录，`-n`显示行号，也同样成功：
 
-
 ![grep 搜索关键字](../imgs/t1_grep.png)
 
+图2 grep 搜索关键字
 
 安装软件：
 
@@ -99,9 +96,9 @@ dpkg -l | grep tree
 
 输出 `ii  tree  1.8.0-1  amd64` ，显示版本号，说明安装成功。
 
-
 ![apt 安装与验证](../imgs/t1_apt.png)
 
+图3 apt 安装与验证
 
 进程管理：
 
@@ -130,9 +127,9 @@ ps -ef | grep "[s]leep"
 
 `ps` 里看到 `sleep 300` 的 PID 是 33301，`kill` 之后终端回了句 `[1]+  Terminated  sleep 300`。这里 `grep` 写成 `[s]leep`（而不是直接写 sleep），是为了不让 grep 自己那条命令混进结果里。
 
-
 ![ps 与 kill 进程管理](../imgs/t1_kill.png)
 
+图4 ps 与 kill 进程管理
 
 ### **2.2 Python 基础编程练习**
 
@@ -160,9 +157,9 @@ print("Hello, Python!")
 
 随后在终端`~/week2/task2` 目录下执行 `python3 hello.py`，终端输出 `Hello, Python!`。
 
-
 ![hello.py 运行](../imgs/t2_hello.png)
 
+图5 hello.py 运行
 
 同理创建新的记事本窗口 `sum.py` 用 `input()` 读两次输入、`int()` 转成整数再求和：
 
@@ -185,9 +182,9 @@ print(a + b)
 
 运行结果正确：
 
-
 ![sum.py 运行](../imgs/t2_sum.png)
 
+图6 sum.py 运行
 
 ### **2.3 ROS1 Noetic 安装验证**
 
@@ -211,12 +208,13 @@ wang@wang-...:~$ ls /opt/ros/noetic/setup.bash
 
 ![roscore 启动](../imgs/t3_roscore.png)
 
+图7 roscore 启动
 
 另开一个终端执行 `rosnode list`，列出来一个 `/rosout`。
 
-
 ![rosnode list](../imgs/t3_rosnode.png)
 
+图8 rosnode list
 
 最后确认环境变量加载成功：
 
@@ -234,9 +232,9 @@ printenv | grep ROS
 
  说明加载成功
 
-
 ![ROS 环境变量](../imgs/t3_env.png)
 
+图9 ROS 环境变量
 
 ### **2.4 catkin 工作空间与功能包**
 
@@ -272,9 +270,9 @@ source devel/setup.bash
 
 `catkin_make` 的输出是：Base path 是 `/home/wang/catkin_ws`，Source space 是 `src`，Devel space 是 `devel`。
 
-
 ![catkin_make 编译](../imgs/t4_catkin_make.png)
 
+图10 catkin_make 编译
 
 接着创建功能包，依赖选了 `std_msgs rospy roscpp`：
 
@@ -296,9 +294,9 @@ catkin_make
 
 命令输出 `Created file .../package.xml`、`Created file .../CMakeLists.txt`，还有 `Created folder .../include`、`Created folder .../src`。重新编译时输出里出现 `processing catkin package: 'beginner_tutorials'`，包就识别到了。
 
-
 ![功能包创建](../imgs/t4_package.png)
 
+图11 功能包创建
 
 #### **4.3 HelloWorld 节点**
 
@@ -324,9 +322,9 @@ rospy.loginfo("Hello ROS!")
 
 写完 `chmod +x hello_ros.py` 加执行权限，再 `rosrun beginner_tutorials hello_ros.py`，终端打印出 `[INFO] [...]: Hello ROS!`。
 
-
 ![HelloWorld 节点](../imgs/t4_hello_ros.png)
 
+图12 HelloWorld 节点
 
 #### **4.4 发布者与订阅者**
 
@@ -384,26 +382,27 @@ catkin_install_python(PROGRAMS
 )
 ```
 
-
 ![CMakeLists 新增部分](../imgs/t4_cmake.png)
 
+图13 CMakeLists 新增部分
 
 加完重新 `catkin_make` 并 `source devel/setup.bash`，把两个 Python 文件登记进去，`rosrun` 才找得到。
 
 开三个终端：一个跑 `roscore`，一个跑 `rosrun beginner_tutorials talker.py`，一个跑 `rosrun beginner_tutorials listener.py`。talker 打印 `hello world 284`、285……，listener 那边跟着打印 `I heard: hello world 563`、564……，两边对得上。
 
-
 ![talker 发布](../imgs/t4_talker.png)
 
+图14 talker 发布
 
 ![listener 订阅](../imgs/t4_listener.png)
 
+图15 listener 订阅
 
 用 `rqt_graph` 看通信关系，并切到 `Nodes / Topics` 视图，`/talker → /chatter → /listener` 三个有明显的逻辑关系。
 
-
 ![rqt_graph 通信关系](../imgs/t4_rqt_graph.png)
 
+图16 rqt_graph 通信关系
 
 **思考题**：把 listener 里的 `anonymous=True` 删掉（节点名固定为 `/listener`），先开第一个 listener，再开第二个。结果第一个 listener 终端最后打印：
 
@@ -415,9 +414,9 @@ shutdown request: [/listener] Reason: new node registered with same name
 
 也就是第一个 listener 被自动关掉了。ROS 要求节点名唯一，第二个节点用 `/listener` 这个名字注册时，把先注册的同名节点顶掉了。加上 `anonymous=True` 会自动给节点名加随机后缀，就不会重名了。
 
-
 ![匿名节点思考题](../imgs/t4_anonymous.png)
 
+图17 匿名节点思考题
 
 ### **2.5 Turtlesim 小乌龟基础**
 
@@ -442,9 +441,9 @@ rosrun turtlesim turtle_teleop_key
 
 终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`。把这个终端保持为焦点，按方向键，小乌龟就可以在窗口中移动，并留下轨迹。
 
-
 ![键盘控制小乌龟](../imgs/t5_teleop.png)
 
+图18 键盘控制小乌龟
 
 #### **5.2 查看话题并从终端控制**
 
@@ -456,9 +455,9 @@ rosrun turtlesim turtle_teleop_key
 
 > 速度话题完整名称：`/turtle1/cmd_vel`；消息类型：`geometry_msgs/Twist`。
 
-
 ![速度话题查询](../imgs/t5_topics.png)
 
+图19 速度话题查询
 
 从终端发送前进指令：
 
@@ -470,9 +469,9 @@ rostopic pub -r 2 /turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y: 0.0
 
 `-r 2` 是每秒发 2 次。小乌龟往前走，撞到边界停下，按 Ctrl+C 结束进程，回到新的指令窗口。
 
-
 ![终端发布速度指令](../imgs/t5_pub.png)
 
+图20 终端发布速度指令
 
 #### **5.3 用 Python 程序画圆**
 
@@ -511,9 +510,9 @@ rosrun beginner_tutorials draw_circle.py
 
 看到新的小乌龟画出一个圆，并且按照同样的轨迹，一直运动。
 
-
 ![Python 画圆](../imgs/t5_circle.png)
 
+图21 Python 画圆
 
 ### **2.6 附加题：多乌龟 launch + 通信可视化**
 
@@ -549,9 +548,9 @@ roslaunch beginner_tutorials multi_turtle.launch
 
 先 `source` 让环境生效，`roslaunch` 一条命令把两只乌龟一起拉起来。终端日志里有 `/sim1/turtle1` 和 `/sim2/turtle1` 两个节点，`started core service [/rosout]` 说明 roscore 被自动拉起来了。屏幕上弹出两个 turtlesim 窗口。
 
-
 ![两个 turtlesim 实例](../imgs/t6_launch.png)
 
+图22 两个 turtlesim 实例
 
 用 `rostopic list | grep cmd_vel` 查两个实例各自的速度话题：
 
@@ -571,9 +570,9 @@ roslaunch beginner_tutorials multi_turtle.launch
 rostopic pub -r 2 /sim1/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
 ```
 
-
 ![单独控制 sim1](../imgs/t6_control_sim1.png)
 
+图23 单独控制 sim1
 
 停掉后再发给 sim2，把角速度 `angular.z` 设成 1.0，让它边走边转圈，这时只有右边那只动：
 
@@ -582,9 +581,9 @@ rostopic pub -r 2 /sim1/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.0}}'
 ```
 
-
 ![单独控制 sim2](../imgs/t6_control_sim2.png)
 
+图24 单独控制 sim2
 
 向 `/sim1/turtle1/cmd_vel` 提供命令，需要看见只有 sim1乌龟在动；
 
@@ -592,15 +591,15 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 
 保持 pub 运行，用 `rqt_graph` 看通信关系。节点图里 `/rostopic_3122_...` 这个发布节点连到 `/sim2/turtle1/cmd_vel`，再连到 `/sim2/turtle1` 节点，也就是发布节点 → 速度话题 → turtlesim 节点。
 
-
 ![rqt_graph 通信关系](../imgs/t6_rqt_graph.png)
 
+图25 rqt_graph 通信关系
 
 最后用 `rqt_plot /sim2/turtle1/cmd_vel/linear/x` 画 sim2 收到的线速度随时间变化的曲线（由于截屏需要接到全屏，所以最终得到的曲线可能有些短）：
 
-
 ![rqt_plot 速度曲线](../imgs/t6_rqt_plot.png)
 
+图26 rqt_plot 速度曲线
 
 ## **3. 遇到的问题与解决方法**
 
