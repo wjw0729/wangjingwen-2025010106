@@ -20,51 +20,59 @@ https://github.com/wjw0729/wangjingwen-2025010106
 
 - 任务 5：Turtlesim 小乌龟基础（键盘控制、话题控制、Python 画圆）
 
-- 附加题（选做）：多乌龟 launch + rqt_graph / rqt_plot
+- 附加题：多乌龟 launch + rqt_graph / rqt_plot
 
 
 ## **2. 实现过程**
 
 
-> 说明：下面按我实际操作的先后顺序记录，截图对应的图片放在 imgs 目录下。
-
-
 ### **2.1 Linux 基础命令练习**
 
 
-文件管理这部分，我在家目录下建了 `week2/task1` 当练习目录，走了一遍 `touch` 建空文件、`echo >` 写入、`mv` 改名、`rm` 删除：
-
+文件管理命令：
 
 ```bash
 mkdir -p ~/week2/task1
 cd ~/week2/task1
 touch 1.txt
 echo "hello linux" > 1.txt
+```
+
+这几行是先在Home目录下建立练习目录 `week2/task1`， `touch` 建空文件、`echo >` 写入。
+
+```bash
 mv 1.txt 2.txt
 ls -l
 rm 2.txt
 ls -l
 ```
 
+移动文件位置，结果是能看见第一次 `ls -l` 运行时看见结果 `2.txt`（12 字节），`rm` 之后再进行第二次运行 `ls -l`，只剩 `total 0` 。
 
-第一次 `ls -l` 还能看到 `2.txt`（12 字节），`rm` 之后再 `ls -l`，就只剩 `total 0` 了。
 
 
 ![文件创建移动删除](../imgs/t1_file.png)
 
 
-接着练 `grep -rn`，按文件内容搜关键字。我把关键字放了一份到子目录 `sub` 里（这样普通目录和子目录两种情况就都覆盖到了）：
 
 
 ```bash
 mkdir -p ~/week2/task1/grepdemo/sub
 echo "ROS Noetic" > ~/week2/task1/grepdemo/a.txt
 echo "learn ROS" > ~/week2/task1/grepdemo/sub/b.txt
+```
+
+新建文件夹drepdemo，子目录sub，在a.txt 中写"ROS Noetic"，在b.txt中写"learn ROS" 。
+
+```bash
 grep -rn "ROS" ~/week2/task1/grepdemo
 ```
 
+用grep命令查找grepdemo下面“ROS”这个关键字。
 
-执行的时候 `a.txt` 那条报了 `Is a directory`（原因我写在第 3 节了），不过 `sub/b.txt` 写进去了。这条 `grep -rn` 的输出是：
+
+
+执行的时候 `a.txt` 那条报了 `Is a directory`（原因是先前将其写在第 3 节了），不过 `sub/b.txt` 写进去了。 `grep -rn` 的输出是：
 
 
 ```
@@ -72,13 +80,13 @@ grep -rn "ROS" ~/week2/task1/grepdemo
 ```
 
 
-结果里带着 `sub/b.txt`，子目录里的文件也搜出来了，前面的 `:1:` 是行号。这样 `-r`（递归搜子目录）和 `-n`（显示行号）就都练到了。
+结果里带着 `sub/b.txt`，说明子目录文件下的b.txt被查找成功，`:1:` 是行号。`-r`递归搜子目录，`-n`显示行号，也同样成功：
 
 
 ![grep 搜索关键字](../imgs/t1_grep.png)
 
 
-然后是装软件。我用 apt 装了个 `tree`，再用 `dpkg -l | grep tree` 确认：
+安装软件：
 
 
 ```bash
@@ -86,22 +94,38 @@ sudo apt install tree -y
 dpkg -l | grep tree
 ```
 
+用 apt 命令安装 `tree`，并用 `dpkg -l | grep tree` 确认：
 
-输出里有 `ii  tree  1.8.0-1  amd64` 这一行，`ii` 是装好了的标记。
+
+输出 `ii  tree  1.8.0-1  amd64` ，显示版本号，说明安装成功。
 
 
 ![apt 安装与验证](../imgs/t1_apt.png)
 
 
-最后是进程管理。我用 `sleep 300 &` 造了个后台进程，`ps` 查到 PID 后用 `kill` 终止：
+进程管理：
+
+制造后台进程，查看PID，并杀掉，再查一次进行确认
 
 
 ```bash
 sleep 300 &
+```
+
+将系统故意设置为睡300秒，用`&`表示放在后台运行
+
+```bash
 ps -ef | grep "[s]leep"
 kill 33301
+```
+
+查看PID，并利用查出的PID杀掉
+
+```bash
 ps -ef | grep "[s]leep"
 ```
+
+再一次进行确认，是否完成此进程。
 
 
 `ps` 里看到 `sleep 300` 的 PID 是 33301，`kill` 之后终端回了句 `[1]+  Terminated  sleep 300`。这里 `grep` 写成 `[s]leep`（而不是直接写 sleep），是为了不让 grep 自己那条命令混进结果里。
@@ -113,23 +137,34 @@ ps -ef | grep "[s]leep"
 ### **2.2 Python 基础编程练习**
 
 
-`python3 --version` 看了一眼，是 Python 3.8.10，直接用就行。
+先行输入命令：`python3 --version` ，确认版本即可。
 
-第一个脚本 `hello.py` 用 `print()` 输出问候语：
+创建hello.py
 
+```bash
+mkdir -p ~/week2/task2    
+cd ~/week2/task2 
+```
+
+```bash         
+gedit hello.py 
+```  
+用Ubuntu自带的图形文本编辑器，弹出一个类似记事本的窗口。     
+
+在里面输入内容：
 
 ```python
 print("Hello, Python!")
 ```
 
 
-在 `~/week2/task2` 目录下执行 `python3 hello.py`，终端输出 `Hello, Python!`。
+随后在终端`~/week2/task2` 目录下执行 `python3 hello.py`，终端输出 `Hello, Python!`。
 
 
 ![hello.py 运行](../imgs/t2_hello.png)
 
 
-第二个脚本 `sum.py` 用 `input()` 读两次输入、`int()` 转成整数再求和：
+同理创建新的记事本窗口 `sum.py` 用 `input()` 读两次输入、`int()` 转成整数再求和：
 
 
 ```python
@@ -139,7 +174,7 @@ print(a + b)
 ```
 
 
-按要求跑了两遍，输入和输出分别是：
+在终端中尝试输入，并输出是：
 
 
 | 次数 | 第一次输入 | 第二次输入 | 实际输出 |
@@ -148,7 +183,7 @@ print(a + b)
 | 第 2 次 | -2 | 5 | 3 |
 
 
-两次都对上了。截图里留的是第一组（2 和 3，输出 5）。
+运行结果正确：
 
 
 ![sum.py 运行](../imgs/t2_sum.png)
@@ -156,11 +191,23 @@ print(a + b)
 
 ### **2.3 ROS1 Noetic 安装验证**
 
+先检查电脑是否已经安装过ROS1 Noetic：
 
-先看了下 `/opt/ros/noetic/setup.bash` 在不在，发现 Noetic 已经装好了（省了安装那一步），就直接开始验证。
+```bash
+ls /opt/ros/noetic/setup.bash
+```
+返回路径，说明已经安装完成：
 
-在一个终端启动 `roscore`，输出里有 `ROS_DISTRO: noetic`、`ros_comm version 1.17.4`，最后是 `started core service [/rosout]`。
+```bash
+wang@wang-...:~$ ls /opt/ros/noetic/setup.bash
+/opt/ros/noetic/setup.bash
+```
 
+
+在新的终端中输入并启动 `roscore`。
+输出： `ROS_DISTRO: noetic`确认安装的是noetic版本
+      `ros_comm version 1.17.4`通信库版本
+      `started core service [/rosout]`核心服务运行，说明成功
 
 ![roscore 启动](../imgs/t3_roscore.png)
 
@@ -171,7 +218,7 @@ print(a + b)
 ![rosnode list](../imgs/t3_rosnode.png)
 
 
-最后检查环境变量：
+最后确认环境变量加载成功：
 
 
 ```bash
@@ -181,7 +228,11 @@ printenv | grep ROS
 ```
 
 
-`ROS_DISTRO` 是 `noetic`，`ROS_PACKAGE_PATH` 指向 `/opt/ros/noetic/share`，`printenv | grep ROS` 还列了 `ROS_MASTER_URI`、`ROS_ROOT` 这些。
+`ROS_DISTRO` 是 `noetic`，
+`ROS_PACKAGE_PATH` 指向 `/opt/ros/noetic/share`，`printenv | grep ROS`
+ 并列出`ROS_MASTER_URI`、`ROS_ROOT` 等。
+
+ 说明加载成功
 
 
 ![ROS 环境变量](../imgs/t3_env.png)
@@ -196,14 +247,30 @@ printenv | grep ROS
 ```bash
 mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws/src
+```
+
+先建立新的任务的目录等，在`src`下面工作。
+
+
+```bash
 catkin_init_workspace
+```
+生成CMakeLists.txt链接文件，建立catkin的代码源区域。
+
+```bash
 cd ~/catkin_ws
 catkin_make
+```
+让其自动生成另外两个目录.
+
+```bash
 source devel/setup.bash
 ```
 
+将编译好的东西加入当前终端。
 
-`catkin_make` 的输出里，Base path 是 `/home/wang/catkin_ws`，Source space 是 `src`，Devel space 是 `devel`。
+
+`catkin_make` 的输出是：Base path 是 `/home/wang/catkin_ws`，Source space 是 `src`，Devel space 是 `devel`。
 
 
 ![catkin_make 编译](../imgs/t4_catkin_make.png)
@@ -215,9 +282,16 @@ source devel/setup.bash
 ```bash
 cd ~/catkin_ws/src
 catkin_create_pkg beginner_tutorials std_msgs rospy roscpp
+```
+
+建一个名叫 beginner_tutorials 的功能包.
+
+```bash
 cd ~/catkin_ws
 catkin_make
 ```
+
+和上一段的source配合，环境配置完成。
 
 
 命令输出 `Created file .../package.xml`、`Created file .../CMakeLists.txt`，还有 `Created folder .../include`、`Created folder .../src`。重新编译时输出里出现 `processing catkin package: 'beginner_tutorials'`，包就识别到了。
@@ -235,13 +309,20 @@ catkin_make
 ```python
 #!/usr/bin/env python3
 import rospy
+```
 
+用Python3的解释器执行，并引入ROS的Pyhton库（输入完这两行命令，才能在后续写入ROS函数）
+
+
+```bash
 rospy.init_node('hello_ros')
 rospy.loginfo("Hello ROS!")
 ```
 
+向roscore注册节点，同时向ROS日志中打印一句话（输出中应该会还有[INFO]的前缀,方便后续的调用与调试）
 
-首行要写 `#!/usr/bin/env python3`（Noetic 用的是 Python 3）。写完 `chmod +x hello_ros.py` 加执行权限，再 `rosrun beginner_tutorials hello_ros.py`，终端打印出 `[INFO] [...]: Hello ROS!`。
+
+写完 `chmod +x hello_ros.py` 加执行权限，再 `rosrun beginner_tutorials hello_ros.py`，终端打印出 `[INFO] [...]: Hello ROS!`。
 
 
 ![HelloWorld 节点](../imgs/t4_hello_ros.png)
@@ -271,6 +352,7 @@ while not rospy.is_shutdown():
     rate.sleep()
 ```
 
+用 `rospy.Publisher` 建发布者，`rate = rospy.Rate(10)` 设定每秒发 10 次，循环里不断 `pub.publish(msg)` 发出去。
 
 listener 订阅 `/chatter`，收到消息就回调打印：
 
@@ -289,7 +371,7 @@ rospy.spin()
 ```
 
 
-`queue_size=10` 是订阅者处理不过来时最多缓存 10 条消息；`rospy.spin()` 让 listener 一直挂着等消息。
+`callback` 是收到消息后自动调用的函数，`queue_size=10` 是订阅者处理不过来时最多缓存 10 条消息，`rospy.spin()` 让 listener 保持运行、一直等消息。
 
 改 `CMakeLists.txt`，在末尾加：
 
@@ -306,7 +388,9 @@ catkin_install_python(PROGRAMS
 ![CMakeLists 新增部分](../imgs/t4_cmake.png)
 
 
-加完重新 `catkin_make` 并 `source devel/setup.bash`，然后开三个终端：一个跑 `roscore`，一个跑 `rosrun beginner_tutorials talker.py`，一个跑 `rosrun beginner_tutorials listener.py`。talker 打印 `hello world 284`、285……，listener 那边跟着打印 `I heard: hello world 563`、564……，两边对得上。
+加完重新 `catkin_make` 并 `source devel/setup.bash`，把两个 Python 文件登记进去，`rosrun` 才找得到。
+
+开三个终端：一个跑 `roscore`，一个跑 `rosrun beginner_tutorials talker.py`，一个跑 `rosrun beginner_tutorials listener.py`。talker 打印 `hello world 284`、285……，listener 那边跟着打印 `I heard: hello world 563`、564……，两边对得上。
 
 
 ![talker 发布](../imgs/t4_talker.png)
@@ -329,7 +413,7 @@ shutdown request: [/listener] Reason: new node registered with same name
 ```
 
 
-也就是**第一个 listener 被自动关掉了**。ROS 要求节点名唯一，第二个节点用 `/listener` 这个名字注册时，把先注册的同名节点顶掉了。`anonymous=True` 会给节点名自动加随机后缀，就是为了避免这种重名。
+也就是第一个 listener 被自动关掉了。ROS 要求节点名唯一，第二个节点用 `/listener` 这个名字注册时，把先注册的同名节点顶掉了。加上 `anonymous=True` 会自动给节点名加随机后缀，就不会重名了。
 
 
 ![匿名节点思考题](../imgs/t4_anonymous.png)
@@ -348,8 +432,7 @@ shutdown request: [/listener] Reason: new node registered with same name
 rosrun turtlesim turtlesim_node
 ```
 
-
-另一个终端启动键盘控制节点：
+弹出小乌龟仿真窗口。另一个终端启动键盘控制节点：
 
 
 ```bash
@@ -357,7 +440,7 @@ rosrun turtlesim turtle_teleop_key
 ```
 
 
-终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`，把这个终端保持为焦点，按方向键，小乌龟就在窗口里走，并留下轨迹。
+终端提示 `Reading from keyboard`、`Use arrow keys to move the turtle`。把这个终端保持为焦点，按方向键，小乌龟就在窗口里走，并留下轨迹。
 
 
 ![键盘控制小乌龟](../imgs/t5_teleop.png)
@@ -366,7 +449,7 @@ rosrun turtlesim turtle_teleop_key
 #### **5.2 查看话题并从终端控制**
 
 
-用 `rostopic list` 找到 `/turtle1/cmd_vel` 和 `/turtle1/pose`，再用 `rostopic info /turtle1/cmd_vel` 确认：类型是 `geometry_msgs/Twist`，订阅者是 `/turtlesim`。
+用 `rostopic list` 列出话题，找到 `/turtle1/cmd_vel` 和 `/turtle1/pose`。再用 `rostopic info /turtle1/cmd_vel` 看详情，类型是 `geometry_msgs/Twist`，订阅者是 `/turtlesim`。
 
 
 > 速度话题完整名称：`/turtle1/cmd_vel`；消息类型：`geometry_msgs/Twist`。
@@ -383,7 +466,7 @@ rostopic pub -r 2 /turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y: 0.0
 ```
 
 
-小乌龟往前走，撞到边界停下。`-r 2` 是每秒发 2 次，按 Ctrl+C 停。
+`-r 2` 是每秒发 2 次。小乌龟往前走，撞到边界停下，按 Ctrl+C 停掉。
 
 
 ![终端发布速度指令](../imgs/t5_pub.png)
@@ -414,7 +497,7 @@ while not rospy.is_shutdown():
 ```
 
 
-把 `linear.x` 和 `angular.z` 都设成 1.0，让小乌龟一边前进一边转向，轨迹就是圆。同样 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译，确认 5.2 的 `rostopic pub` 已经停了，再运行：
+把 `linear.x` 和 `angular.z` 都设成 1.0，小乌龟一边前进一边转向，轨迹就是圆。同样要先 `chmod +x`，并在 `CMakeLists.txt` 末尾加 `catkin_install_python` 后重新编译。确认 5.2 的 `rostopic pub` 已经停了，再运行：
 
 
 ```bash
@@ -448,7 +531,7 @@ rosrun beginner_tutorials draw_circle.py
 ```
 
 
-`<group ns="...">` 给两组节点套上不同的命名空间。两个节点都叫 `turtle1`，但完整名称变成 `/sim1/turtle1` 和 `/sim2/turtle1`，所以互不冲突，弹出的两个仿真窗口也各自独立。launch 文件是运行时读取的，写完不用重新 `catkin_make`。
+`<group ns="...">` 给两组节点套上不同的命名空间。两个节点都叫 `turtle1`，加上 `sim1` / `sim2` 后完整名称变成 `/sim1/turtle1` 和 `/sim2/turtle1`，就不会冲突，弹出的两个仿真窗口也各自独立。launch 文件是运行时读的，写完不用重新 `catkin_make`。
 
 启动：
 
@@ -458,8 +541,7 @@ source ~/catkin_ws/devel/setup.bash
 roslaunch beginner_tutorials multi_turtle.launch
 ```
 
-
-终端日志里有 `/sim1/turtle1` 和 `/sim2/turtle1` 两个节点，`started core service [/rosout]` 是 roscore 被自动拉起来了；屏幕上弹出两个 turtlesim 窗口。
+先 `source` 让环境生效，`roslaunch` 一条命令把两只乌龟一起拉起来。终端日志里有 `/sim1/turtle1` 和 `/sim2/turtle1` 两个节点，`started core service [/rosout]` 说明 roscore 被自动拉起来了。屏幕上弹出两个 turtlesim 窗口。
 
 
 ![两个 turtlesim 实例](../imgs/t6_launch.png)
