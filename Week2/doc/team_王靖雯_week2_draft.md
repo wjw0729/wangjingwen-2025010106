@@ -603,10 +603,10 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 现象：执行 `echo "ROS Noetic" > .../grepdemo/a.txt` 时终端提示 `bash: .../a.txt: Is a directory`，内容没能写进去。
 
 
-原因：`a.txt` 这个名字之前已经被建成了目录，所以重定向写不进去。
+原因：`a.txt` 这个名字之前已经被建成了目录，原因是，我在上一行敲错代码，但是并没所有删除已经建立的目录，而是立马开始重新写一遍。所以重定向写不进去。
 
 
-解决方法：这次没停下来纠结，直接用同层的 `sub/b.txt` 继续做搜索，`grep -rn` 照样搜到了关键字。事后想了想，把 `a.txt` 换个名字，或者先删掉那个同名目录，两条 echo 就都能写进去了。
+解决方法：用同层的 `sub/b.txt` 继续做搜索，`grep -rn` 照样搜到了关键字。事后想了想，把 `a.txt` 换个名字，或者先删掉那个同名目录，两条 echo 就都能写进去了。
 
 
 结果：搜索任务照常完成，没因为这个报错卡住。
@@ -618,7 +618,7 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 现象：执行 `kill` 时没带进程号，终端打印了 `kill: usage: kill [-s sigspec ...] pid ...`，进程没有被终止。
 
 
-原因：`kill` 必须指定要终止的 PID，单独敲命令不知道要杀哪个进程。
+原因：`kill` 必须指定要终止的 PID，单独敲命令不知道要杀哪个进程，我以为是复制上一行的命令结果，并且还没有弄懂到底哪一个是PID码。
 
 
 解决方法：先执行 `ps -ef | grep "[s]leep"` 查到目标进程的 PID（这次是 33301），再执行 `kill 33301`，随后提示 `[1]+ Terminated sleep 300`。
@@ -670,13 +670,13 @@ rostopic pub -r 2 /sim2/turtle1/cmd_vel geometry_msgs/Twist '{linear: {x: 1.0, y
 **4. topic 发布订阅**
 
 
-talker 只管往 `/chatter` 发，listener 只管收，两边互不依赖。`rqt_graph` 把 `/talker → /chatter → /listener` 这条链画出来后就很清楚了。小组里几个模块能分开写、最后靠话题接到一起，就是这个道理。
+talker 只管往 `/chatter` 发，listener 只管收，两边互不依赖。后来`rqt_graph` 把 `/talker → /chatter → /listener` 这个思维导图画出来了之后，这一项工作逻辑就显得很清楚了。
 
 
 **5. anonymous 与节点重名**
 
 
-思考题让我明白了 `anonymous=True` 是干嘛的：它给节点名加随机后缀，保证同名节点能同时跑。删掉之后开第二个 listener，第一个会因为 "new node registered with same name" 被系统关掉。
+思考题让我明白了 `anonymous=True` 的作用：它给节点名加随机后缀，保证同名节点能同时跑。删掉之后开第二个 listener，第一个会因为 "new node registered with same name" 被系统关掉。
 
 
 **6. 小乌龟是控制闭环的入门模型**
@@ -691,13 +691,13 @@ talker 只管往 `/chatter` 发，listener 只管收，两边互不依赖。`rqt
 附加题里两只乌龟都叫 `turtle1`，加了 `sim1` / `sim2` 之后话题变成 `/sim1/turtle1/cmd_vel` 和 `/sim2/turtle1/cmd_vel`，往哪个发哪只动，互不干扰。以后多个模块就算名字撞了，也能这么分开。
 
 
-**8. 踩坑之后的体会**
+**8. 感受与心得**
 
 
 本周有几个小失误：`echo` 写文件时报 `Is a directory`（同名路径已经是目录）、`kill` 没带 PID 报 usage、rqt_plot 曲线为空是因为提前停了 pub。这些都没卡住任务，报错信息本身就说了问题在哪。
 
 
-这周下来我最大的感受是，ROS 里"跑不起来"多半不是代码写错，而是环境和权限没弄好。画圆的节点第一次没跑起来，是漏了 `chmod +x`；换了个终端 `rosrun` 找不到节点，是忘了 `source devel/setup.bash`；rqt_plot 没曲线，是发布早就停了。这些都跟算法没关系，就是流程上漏了一步。现在养成习惯了，运行前先确认 roscore 在不在、环境变量 source 了没、脚本有没有执行权限，按顺序查比乱试快得多。
+这周下来我最大的感受是，ROS 里"跑不起来"多半不是代码写错，而是环境和权限没弄好。画圆的节点第一次没跑起来，是漏了 `chmod +x`；换了个终端 `rosrun` 找不到节点，是忘了 `source devel/setup.bash`；rqt_plot 没曲线，是发布早就停了。这些都跟算法没关系，就是流程上漏了一步。因此运行前先确认 roscore 在不在、环境变量 source 等、最好是按照节点有逻辑和顺序的检查是非常必要的。
 
 
-小乌龟这个实验看着是玩具，其实把自动驾驶最核心的一条链浓缩进去了：发一个速度指令，轮子转、车动，再根据反馈决定下一步。附加题里两个命名空间又让我看到，同一套系统里可以各跑各的、互不干扰。等以后接触真车，底盘和传感器肯定都不一样，但话题通信、命名空间、发布订阅这套东西应该是通用的。
+让小乌龟在电脑上第一次动了起来，后续又可以下发不同的命令控制不同的乌龟，让我仿佛看见了小车在地面上缓慢移动，同时对我将来要完成的工作有了实际的感受。还有无论是在线上还是在线下，配置好通信环境，发布订阅，命名空间是所有物体能够跑起来的基础，正如附加题里两个命名空间又让我看到，同一套系统里可以各跑各的、互不干扰，依赖的或许就是提前配置好的环境的原因。
