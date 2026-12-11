@@ -59,7 +59,7 @@ echo "ROS Noetic" > ~/week2/task1/grepdemo/a.txt
 echo "learn ROS" > ~/week2/task1/grepdemo/sub/b.txt
 ```
 
-新建文件夹drepdemo，子目录sub，在a.txt 中写"ROS Noetic"，在b.txt中写"learn ROS" 。
+新建文件夹grepdemo，子目录sub，在a.txt 中写"ROS Noetic"，在b.txt中写"learn ROS" 。
 
 ```bash
 grep -rn "ROS" ~/week2/task1/grepdemo
@@ -309,10 +309,10 @@ catkin_make
 import rospy
 ```
 
-用Python3的解释器执行，并引入ROS的Pyhton库（输入完这两行命令，才能在后续写入ROS函数）
+用Python3的解释器执行，并引入ROS的Python库（输入完这两行命令，才能在后续写入ROS函数）
 
 
-```bash
+```python
 rospy.init_node('hello_ros')
 rospy.loginfo("Hello ROS!")
 ```
