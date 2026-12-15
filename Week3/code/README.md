@@ -8,25 +8,25 @@
 
 ## 提交结构说明
 
-本次提交按统一格式，`code`、`doc`、`imgs` 三个文件夹平级，各文件夹内文件平铺、不再分子目录。`code` 中的源码在 Ubuntu 的 catkin 包内需按下列"包内目录"一列放回对应位置，`rosrun` / `roslaunch` 才能找到。
+顶层为 `code`、`doc`、`imgs` 三个文件夹平级，`frames.pdf` 按任务书放在 Week3 根目录。`code` 内部按任务书的功能目录组织，与 Ubuntu 中 catkin 包（`beginner_tutorials`）的目录一致，可直接整体复制进 `~/catkin_ws/src/beginner_tutorials/`，`rosrun` / `roslaunch` 即可找到。
 
 ## 源码清单
 
-| 提交文件（平铺） | catkin 包内目录 | 说明 |
-|---|---|---|
-| `AddTwoInts.srv` | `srv/` | 两整数求和的服务定义（`int64 a` / `int64 b` → `int64 sum`） |
-| `add_two_ints_server.py` | `scripts/` | 服务端，注册 `/add_two_ints`，收到请求后计算并返回结果 |
-| `add_two_ints_client.py` | `scripts/` | 客户端，命令行读入两个整数，调用服务并打印结果 |
-| `pose_to_tf.py` | `scripts/` | 订阅 `/turtle1/pose`，发布 `odom → base_link` 的动态 TF |
-| `week3_static_tf.launch` | `launch/` | 一条命令启动激光、IMU、相机的静态 TF |
-| `week3_gazebo.launch` | `launch/` | 加载四轮车模与 Gazebo 场景 |
-| `week3_car.urdf` | `urdf/` | 四轮车模型（底盘 + 四轮 + 四关节 + 惯性参数 + skid_steer 插件） |
-| `week3.world` | `worlds/` | Gazebo 空世界场景 |
-| `package.xml` | 包根目录 | 声明 `message_generation` / `message_runtime` 等依赖 |
-| `CMakeLists.txt` | 包根目录 | 配置 `add_service_files` / `generate_messages` / `catkin_install_python` |
-| `week3_run.bag` | 任意目录 | 录制的运动数据（`/cmd_vel`、`/odom`、`/tf_static`） |
+| 文件（code 内路径） | 说明 |
+|---|---|
+| `srv/AddTwoInts.srv` | 两整数求和的服务定义（`int64 a` / `int64 b` → `int64 sum`） |
+| `scripts/add_two_ints_server.py` | 服务端，注册 `/add_two_ints`，收到请求后计算并返回结果 |
+| `scripts/add_two_ints_client.py` | 客户端，命令行读入两个整数，调用服务并打印结果 |
+| `scripts/pose_to_tf.py` | 订阅 `/turtle1/pose`，发布 `odom → base_link` 的动态 TF |
+| `launch/week3_static_tf.launch` | 一条命令启动激光、IMU、相机的静态 TF |
+| `launch/week3_gazebo.launch` | 加载四轮车模与 Gazebo 场景 |
+| `urdf/week3_car.urdf` | 四轮车模型（底盘 + 四轮 + 四关节 + 惯性参数 + skid_steer 插件） |
+| `worlds/week3.world` | Gazebo 空世界场景 |
+| `bags/week3_run.bag` | 录制的运动数据（`/cmd_vel`、`/odom`、`/tf_static`） |
+| `package.xml` | 包根目录，声明 `message_generation` / `message_runtime` 等依赖 |
+| `CMakeLists.txt` | 包根目录，配置 `add_service_files` / `generate_messages` / `catkin_install_python` |
 
-图片与 TF 树见 `imgs/` 文件夹，实验报告见 `doc/` 文件夹。
+截图见 `imgs/` 文件夹（报告中用 `../imgs/` 相对路径引用），TF 树 `frames.pdf` 在 Week3 根目录，实验报告见 `doc/` 文件夹。
 
 ## 运行方式
 
